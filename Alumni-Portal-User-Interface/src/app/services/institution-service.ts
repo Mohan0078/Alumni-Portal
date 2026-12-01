@@ -15,4 +15,10 @@ export class InstitutionService {
   saveInstitution(instution: Institution): Observable<any> {
     return this.http.post(`${this.baseUrl}/save-institution`, instution);
   }
+
+  //  for getting all institutions
+  getAllInstitution(): Observable<any> {
+    return this.http.get(`${this.baseUrl}`);
+  }
+
 }

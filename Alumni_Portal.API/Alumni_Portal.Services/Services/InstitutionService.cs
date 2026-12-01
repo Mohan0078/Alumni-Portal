@@ -17,9 +17,29 @@ namespace Alumni_Portal.Services.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<InstitutionResponseModel> GetAllInstitutions()
+        public async Task<List<InstitutionResponseModel>> GetAllInstitutions()
         {
-            throw new NotImplementedException();
+            var institutionsDBSet = _alumniPortalContext.Institutions;
+
+            var institutions = institutionsDBSet.Select(x => new InstitutionResponseModel
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Address = x.Address,
+                City = x.City,
+                Code = x.Code,
+                Country = x.Country,
+                CreatedAt = DateTime.Now,
+                Email = x.Email,
+                EstablishedYear = x.EstablishedYear,
+                Logo = x.Logo,
+                Phone = x.Phone,
+                State = x.State,
+                Status = x.Status,
+                Website = x.Website,
+            }).ToList();
+
+            return institutions;
         }
 
         public async Task<bool> SaveInstitution(InstitutionRequestModel institutionRequestModel)

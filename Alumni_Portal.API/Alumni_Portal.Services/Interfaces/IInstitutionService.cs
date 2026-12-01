@@ -11,6 +11,6 @@ namespace Alumni_Portal.Services.Interfaces
     public interface IInstitutionService
     {
         Task<bool> SaveInstitution(InstitutionRequestModel institutionRequestModel);
-        Task<InstitutionResponseModel> GetAllInstitutions();
+        Task<List<InstitutionResponseModel>> GetAllInstitutions();
     }
 }

@@ -1,8 +1,10 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Institution } from '../../models/Institution';
+import { InstitutionService } from '../../services/institution-service';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-institution-list',
@@ -12,8 +14,9 @@ import { Institution } from '../../models/Institution';
   styleUrls: ['./institutions-list.scss']
 })
 export class InstitutionsList implements OnInit {
-
-  // private institutionService = inject(InstitutionService);
+  
+private cdr = inject(ChangeDetectorRef);
+  private institutionService = inject(InstitutionService);
   private router = inject(Router);
 
   institutions: Institution[] = [];
@@ -39,20 +42,25 @@ export class InstitutionsList implements OnInit {
     this.loading = true;
     this.errorMessage = '';
 
-    // this.institutionService.getAll().subscribe({
-    //   next: (response) => {
-    //     this.institutions = response || [];
+    this.institutionService.getAllInstitution().pipe(
+      finalize(() => {
+        this.loading = false;
+        this.cdr.detectChanges();
+      })
+    ).subscribe({
+      next: (response) => {
+        this.institutions = response || [];
 
         this.calculateStatistics();
         this.applyFilters();
 
         this.loading = false;
-    //   },
-    //   error: () => {
-    //     this.errorMessage = 'Unable to load institutions. Please try again.';
-    //     this.loading = false;
-    //   }
-    // });
+      },
+      error: () => {
+        this.errorMessage = 'Unable to load institutions. Please try again.';
+        this.loading = false;
+      }
+    });
   }
 
   calculateStatistics(): void {

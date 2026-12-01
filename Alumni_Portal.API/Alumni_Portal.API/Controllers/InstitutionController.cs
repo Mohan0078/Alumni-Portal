@@ -23,5 +23,12 @@ namespace Alumni_Portal.API.Controllers
             var result = await _institutionService.SaveInstitution(institutionRequestModel);
             return Ok(result);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            var result = await _institutionService.GetAllInstitutions();
+            return Ok(result);
+        }
     }
 }
