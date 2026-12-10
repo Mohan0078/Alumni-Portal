@@ -21,4 +21,8 @@ export class InstitutionService {
     return this.http.get(`${this.baseUrl}`);
   }
 
+  //  for institution by id
+  getInstitutionById(id: string | null): Observable<any> {
+    return this.http.get(`${this.baseUrl}/${id}`);
+  }
 }

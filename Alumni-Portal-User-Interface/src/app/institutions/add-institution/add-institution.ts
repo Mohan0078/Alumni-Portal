@@ -1,17 +1,20 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { InstitutionService } from '../../services/institution-service';
 import { Institution, InstitutionRequest } from '../../models/Institution';
+import { finalize } from 'rxjs';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-institution-add',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './add-institution.html',
   styleUrls: ['./add-institution.scss'],
 })
 export class AddInstitution {
+  @Input() instituteId: string | null = null;
   @Input() institution: Institution | null = null;
 
   @Output() save = new EventEmitter<Institution>();
@@ -23,18 +26,45 @@ export class AddInstitution {
   submitted = false;
 
   statuses = ['Active', 'Inactive', 'Suspended'];
+  loading = false;
+  private cdr = inject(ChangeDetectorRef);
 
   constructor(
     private fb: FormBuilder,
     private institutionService: InstitutionService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.initializeForm();
 
-    if (this.institution) {
+    // Get ID from navigation state
+  this.instituteId = history.state?.instituteId || null;
+
+  console.log('Institute ID:', this.instituteId);
+
+    if (this.instituteId) {
       this.isEditMode = true;
-      this.institutionForm.patchValue(this.institution);
+
+      this.institutionService
+        .getInstitutionById(this.instituteId)
+        .pipe(
+          finalize(() => {
+            this.loading = false;
+            this.cdr.detectChanges();
+          }),
+        )
+        .subscribe({
+          next: (response) => {
+            this.institution = response as Institution;
+            this.institutionForm.patchValue(this.institution);
+            this.loading = false;
+          },
+          error: () => {
+            // this.errorMessage = 'Unable to load institution. Please try again.';
+            this.loading = false;
+          },
+        });
     }
   }
 
@@ -75,7 +105,7 @@ export class AddInstitution {
 
     const institution: Institution = {
       ...formValue,
-      id: formValue.id || crypto.randomUUID(),
+      id: formValue.id || null,
       updatedAt: new Date().toISOString(),
       createdAt: formValue.createdAt || new Date().toISOString(),
     };

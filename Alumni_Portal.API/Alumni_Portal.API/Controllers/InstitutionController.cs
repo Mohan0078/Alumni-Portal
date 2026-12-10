@@ -30,5 +30,13 @@ namespace Alumni_Portal.API.Controllers
             var result = await _institutionService.GetAllInstitutions();
             return Ok(result);
         }
+
+        [HttpGet]
+        [Route("{id}")]
+        public async Task<IActionResult> Get(Guid id)
+        {
+            var result = await _institutionService.GetInstitutionById(id);
+            return Ok(result);
+        }
     }
 }

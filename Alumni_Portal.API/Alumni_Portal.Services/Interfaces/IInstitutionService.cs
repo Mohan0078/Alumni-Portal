@@ -12,5 +12,6 @@ namespace Alumni_Portal.Services.Interfaces
     {
         Task<bool> SaveInstitution(InstitutionRequestModel institutionRequestModel);
         Task<List<InstitutionResponseModel>> GetAllInstitutions();
+        Task<InstitutionResponseModel> GetInstitutionById(Guid id);
     }
 }

@@ -100,9 +100,11 @@ private cdr = inject(ChangeDetectorRef);
     this.router.navigate(['/super-admin/institutions/create']);
   }
 
-  editInstitution(id: string): void {
-    this.router.navigate(['/super-admin/institutions/edit', id]);
-  }
+  editInstitution(id: string) {
+  this.router.navigate(['/add-institution'], {
+    state: { instituteId: id }
+  });
+}
 
   viewInstitution(id: string): void {
     this.router.navigate(['/super-admin/institutions/view', id]);
