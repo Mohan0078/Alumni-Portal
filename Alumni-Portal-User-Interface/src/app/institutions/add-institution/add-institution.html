@@ -13,7 +13,12 @@
   <!-- Page Header -->
   <div class="page-header">
     <div>
+      @if (this.isViewMode) {
+        <h2>Institution Details</h2>
+      }
+    @else {
       <h2>{{ isEditMode ? 'Edit Institution' : 'Add Institution' }}</h2>
+    }
       <!-- <p>Register and manage institution information on your platform.</p> -->
     </div>
 
@@ -182,11 +187,11 @@
       </button>
 
       <button type="button" class="btn-reset"
-        (click)="onReset()">
+        (click)="onReset()" *ngIf="!this.isViewMode">
         Reset
       </button>
 
-      <button type="submit" class="btn-save">
+      <button type="submit" class="btn-save" *ngIf="!this.isViewMode">
         {{ isEditMode ? '✓ Update Institution' : '+ Save Institution' }}
       </button>
 

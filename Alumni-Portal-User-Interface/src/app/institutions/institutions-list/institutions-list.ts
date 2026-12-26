@@ -11,11 +11,10 @@ import { finalize } from 'rxjs/operators';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './institutions-list.html',
-  styleUrls: ['./institutions-list.scss']
+  styleUrls: ['./institutions-list.scss'],
 })
 export class InstitutionsList implements OnInit {
-  
-private cdr = inject(ChangeDetectorRef);
+  private cdr = inject(ChangeDetectorRef);
   private institutionService = inject(InstitutionService);
   private router = inject(Router);
 
@@ -42,45 +41,44 @@ private cdr = inject(ChangeDetectorRef);
     this.loading = true;
     this.errorMessage = '';
 
-    this.institutionService.getAllInstitution().pipe(
-      finalize(() => {
-        this.loading = false;
-        this.cdr.detectChanges();
-      })
-    ).subscribe({
-      next: (response) => {
-        this.institutions = response || [];
+    this.institutionService
+      .getAllInstitution()
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+          this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: (response) => {
+          this.institutions = response || [];
 
-        this.calculateStatistics();
-        this.applyFilters();
+          this.calculateStatistics();
+          this.applyFilters();
 
-        this.loading = false;
-      },
-      error: () => {
-        this.errorMessage = 'Unable to load institutions. Please try again.';
-        this.loading = false;
-      }
-    });
+          this.loading = false;
+        },
+        error: () => {
+          this.errorMessage = 'Unable to load institutions. Please try again.';
+          this.loading = false;
+        },
+      });
   }
 
   calculateStatistics(): void {
     this.totalInstitutions = this.institutions.length;
 
-    this.activeInstitutions =
-      this.institutions.filter(x => x.status === 'Active').length;
+    this.activeInstitutions = this.institutions.filter((x) => x.status === 'Active').length;
 
-    this.inactiveInstitutions =
-      this.institutions.filter(x => x.status === 'Inactive').length;
+    this.inactiveInstitutions = this.institutions.filter((x) => x.status === 'Inactive').length;
 
-    this.suspendedInstitutions =
-      this.institutions.filter(x => x.status === 'Suspended').length;
+    this.suspendedInstitutions = this.institutions.filter((x) => x.status === 'Suspended').length;
   }
 
   applyFilters(): void {
     const search = this.searchText.trim().toLowerCase();
 
-    this.filteredInstitutions = this.institutions.filter(item => {
-
+    this.filteredInstitutions = this.institutions.filter((item) => {
       const matchesSearch =
         !search ||
         item.name?.toLowerCase().includes(search) ||
@@ -88,23 +86,22 @@ private cdr = inject(ChangeDetectorRef);
         item.email?.toLowerCase().includes(search) ||
         item.city?.toLowerCase().includes(search);
 
-      const matchesStatus =
-        !this.selectedStatus ||
-        item.status === this.selectedStatus;
+      const matchesStatus = !this.selectedStatus || item.status === this.selectedStatus;
 
       return matchesSearch && matchesStatus;
     });
   }
 
-
   editInstitution(id: string) {
-  this.router.navigate(['/add-institution'], {
-    state: { instituteId: id }
-  });
-}
+    this.router.navigate(['/add-institution'], {
+      state: { instituteId: id },
+    });
+  }
 
   viewInstitution(id: string): void {
-    this.router.navigate(['/super-admin/institutions/view', id]);
+    this.router.navigate(['/add-institution'], {
+      state: { instituteId: id, isViewMode: true },
+    });
   }
 
   refresh(): void {

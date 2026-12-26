@@ -23,6 +23,7 @@ export class AddInstitution {
   institutionForm!: FormGroup;
 
   isEditMode = false;
+  isViewMode = false;
   submitted = false;
 
   statuses = ['Active', 'Inactive', 'Suspended'];
@@ -40,6 +41,14 @@ export class AddInstitution {
 
     // Get ID from navigation state
   this.instituteId = history.state?.instituteId || null;
+
+  // Determine whether the page is in view mode
+  this.isViewMode = history.state?.isViewMode || false;
+
+  // disabling the form in view mode
+  if (this.isViewMode) {
+    this.institutionForm.disable();
+  }
 
   console.log('Institute ID:', this.instituteId);
 
