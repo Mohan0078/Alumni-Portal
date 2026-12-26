@@ -96,9 +96,6 @@ private cdr = inject(ChangeDetectorRef);
     });
   }
 
-  addInstitution(): void {
-    this.router.navigate(['/super-admin/institutions/create']);
-  }
 
   editInstitution(id: string) {
   this.router.navigate(['/add-institution'], {
@@ -111,7 +108,8 @@ private cdr = inject(ChangeDetectorRef);
   }
 
   refresh(): void {
-    this.loadInstitutions();
+    this.router.navigate(['/institutions']);
+    // this.loadInstitutions();
   }
 
   clearFilters(): void {
