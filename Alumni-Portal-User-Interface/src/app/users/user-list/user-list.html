@@ -1,0 +1,226 @@
+
+<div class="page-container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+
+    <div class="header-content">
+      <div class="breadcrumb">
+        <span>Super Admin</span>
+        <span class="separator">/</span>
+        <span class="current">Users</span>
+      </div>
+
+      <h2>Users</h2>
+
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-refresh"
+              (click)="refresh()"
+              [disabled]="loading">
+        ↻ Refresh
+      </button>
+
+      <button class="btn-primary">
+        <a routerLink="/add-institution" style="color: #fff;"><span>+</span>
+          Add User
+        </a>
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Error -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+
+    <button (click)="refresh()">Retry</button>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+
+    <div class="table-header">
+
+      <div class="filter-actions">
+
+        <div class="search-box">
+          <span>⌕</span>
+
+          <input type="text"
+                 placeholder="Search institution..."
+                 [(ngModel)]="searchText"
+                 (ngModelChange)="applyFilters()">
+        </div>
+
+        <select [(ngModel)]="selectedStatus"
+                (ngModelChange)="applyFilters()">
+
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+
+        <button class="btn-clear"
+                *ngIf="searchText || selectedStatus"
+                (click)="clearFilters()">
+          Clear
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading users...</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive"
+         *ngIf="!loading">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>NAME</th>
+            <th>ROLE</th>
+            <th>EMAIL</th>
+            <th>PHONE</th>
+            <th>CREATED DATE</th>
+            <th>CREATED BY</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of filteredInstitutions">
+
+            <!-- Institution -->
+            <td>
+              <div class="institution-cell">
+
+                <div class="institution-logo">
+
+                  <img *ngIf="item.logo"
+                       [src]="item.logo"
+                       [alt]="item.name">
+
+                  <span *ngIf="!item.logo">
+                    {{ getInitial(item.name) }}
+                  </span>
+
+                </div>
+
+                <div class="institution-details">
+                  <strong>{{ item.name }}</strong>
+                  <small>{{ item.website || 'No website' }}</small>
+                </div>
+
+              </div>
+            </td>
+
+            <!-- Code -->
+            <td>
+              <span class="institution-code">
+                {{ item.code }}
+              </span>
+            </td>
+
+            <!-- Contact -->
+            <td>
+              <div class="contact-details">
+                <span>{{ item.email || '-' }}</span>
+                <small>{{ item.phone || '-' }}</small>
+              </div>
+            </td>
+
+            <!-- Location -->
+            <td>
+              <div class="location-details">
+                <span>{{ item.city || '-' }}</span>
+                <small>{{ item.state || '' }}</small>
+              </div>
+            </td>
+
+            <!-- Established -->
+            <td>
+              {{ item.establishedYear || '-' }}
+            </td>
+
+            <!-- Status -->
+            <td>
+              <span class="status-badge"
+                    [ngClass]="getStatusClass(item.status)">
+                <span class="status-dot"></span>
+                {{ item.status }}
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td>
+              <div class="action-buttons">
+
+                <button class="btn-icon delete"
+                        title="View Institution">
+                  Delete
+                </button>
+
+                <button class="btn-icon edit"
+                        title="Edit Institution"
+                        (click)="editUser(item.id)">
+                  Edit
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="filteredInstitutions.length === 0">
+            <td colspan="7">
+
+              <div class="empty-state">
+                <div class="empty-icon">🏛</div>
+
+                <h3>No institutions found</h3>
+
+                <p>
+                  Try changing your search or status filter.
+                </p>
+
+                <button class="btn-primary"
+                        (click)="clearFilters()">
+                  Clear Filters
+                </button>
+              </div>
+
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="table-footer" *ngIf="!loading">
+
+      <span>
+        Showing {{ filteredInstitutions.length }} of
+        {{ totalInstitutions }} institutions
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
