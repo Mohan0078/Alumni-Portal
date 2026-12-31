@@ -23,7 +23,7 @@
       </button>
 
       <button class="btn-primary">
-        <a routerLink="/add-institution" style="color: #fff;"><span>+</span>
+        <a routerLink="/add-user" style="color: #fff;"><span>+</span>
           Add User
         </a>
       </button>
@@ -50,7 +50,7 @@
           <span>⌕</span>
 
           <input type="text"
-                 placeholder="Search institution..."
+                 placeholder="Search user..."
                  [(ngModel)]="searchText"
                  (ngModelChange)="applyFilters()">
         </div>
@@ -100,58 +100,48 @@
 
         <tbody>
 
-          <tr *ngFor="let item of filteredInstitutions">
+          <tr *ngFor="let item of filteredUsers">
 
             <!-- Institution -->
             <td>
               <div class="institution-cell">
 
-                <div class="institution-logo">
-
-                  <img *ngIf="item.logo"
-                       [src]="item.logo"
-                       [alt]="item.name">
-
-                  <span *ngIf="!item.logo">
-                    {{ getInitial(item.name) }}
-                  </span>
-
-                </div>
-
                 <div class="institution-details">
                   <strong>{{ item.name }}</strong>
-                  <small>{{ item.website || 'No website' }}</small>
                 </div>
 
               </div>
             </td>
 
-            <!-- Code -->
+            <!-- Role -->
             <td>
               <span class="institution-code">
-                {{ item.code }}
+                {{ item.roleName }}
               </span>
             </td>
 
-            <!-- Contact -->
+            <!-- Email -->
             <td>
               <div class="contact-details">
                 <span>{{ item.email || '-' }}</span>
+              </div>
+            </td>
+
+            <!-- Phone -->
+            <td>
+              <div class="location-details">
                 <small>{{ item.phone || '-' }}</small>
               </div>
             </td>
 
-            <!-- Location -->
-            <td>
-              <div class="location-details">
-                <span>{{ item.city || '-' }}</span>
-                <small>{{ item.state || '' }}</small>
-              </div>
+            <!-- CreatedDate -->
+             <td>
+              {{ item.createdOn || '-' }}
             </td>
 
-            <!-- Established -->
+            <!-- CreatedBy -->
             <td>
-              {{ item.establishedYear || '-' }}
+              {{ item.createdBy || '-' }}
             </td>
 
             <!-- Status -->
@@ -168,12 +158,12 @@
               <div class="action-buttons">
 
                 <button class="btn-icon delete"
-                        title="View Institution">
+                        title="Delete user">
                   Delete
                 </button>
 
                 <button class="btn-icon edit"
-                        title="Edit Institution"
+                        title="Edit user"
                         (click)="editUser(item.id)">
                   Edit
                 </button>
@@ -184,13 +174,13 @@
           </tr>
 
           <!-- Empty State -->
-          <tr *ngIf="filteredInstitutions.length === 0">
+          <tr *ngIf="filteredUsers.length === 0">
             <td colspan="7">
 
               <div class="empty-state">
                 <div class="empty-icon">🏛</div>
 
-                <h3>No institutions found</h3>
+                <h3>No users found</h3>
 
                 <p>
                   Try changing your search or status filter.
@@ -215,7 +205,7 @@
     <div class="table-footer" *ngIf="!loading">
 
       <span>
-        Showing {{ filteredInstitutions.length }} of
+        Showing {{ filteredUsers.length }} of
         {{ totalInstitutions }} institutions
       </span>
 

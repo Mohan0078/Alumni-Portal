@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
-import { Institution } from '../../models/Institution';
-import { InstitutionService } from '../../services/institution-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UserService } from '../../services/user-service';
+import { UserResponseModel } from '../../models/UserResponseModel';
 
 @Component({
   selector: 'app-user-list',
@@ -15,12 +15,12 @@ import { FormsModule } from '@angular/forms';
 })
 export class UserList {
   private cdr = inject(ChangeDetectorRef);
-  private institutionService = inject(InstitutionService);
+  private userService = inject(UserService);
   private router = inject(Router);
 
-  institutions: Institution[] = [];
+  users: UserResponseModel[] = [];
 
-  filteredInstitutions: Institution[] = [];
+  filteredUsers: UserResponseModel[] = [];
 
   searchText = '';
   selectedStatus = '';
@@ -34,15 +34,15 @@ export class UserList {
   suspendedInstitutions = 0;
 
   ngOnInit(): void {
-    this.loadInstitutions();
+    this.loadUsers();
   }
 
-  loadInstitutions(): void {
+  loadUsers(): void {
     this.loading = true;
     this.errorMessage = '';
 
-    this.institutionService
-      .getAllInstitution()
+    this.userService
+      .getAllUsers()
       .pipe(
         finalize(() => {
           this.loading = false;
@@ -51,14 +51,14 @@ export class UserList {
       )
       .subscribe({
         next: (response) => {
-          this.institutions = response || [];
+          this.users = response || [];
 
           this.applyFilters();
 
           this.loading = false;
         },
         error: () => {
-          this.errorMessage = 'Unable to load institutions. Please try again.';
+          this.errorMessage = 'Unable to load users. Please try again.';
           this.loading = false;
         },
       });
@@ -67,13 +67,11 @@ export class UserList {
   applyFilters(): void {
     const search = this.searchText.trim().toLowerCase();
 
-    this.filteredInstitutions = this.institutions.filter((item) => {
+    this.filteredUsers = this.users.filter((item) => {
       const matchesSearch =
         !search ||
         item.name?.toLowerCase().includes(search) ||
-        item.code?.toLowerCase().includes(search) ||
-        item.email?.toLowerCase().includes(search) ||
-        item.city?.toLowerCase().includes(search);
+        item.status?.toLowerCase().includes(search);
 
       const matchesStatus = !this.selectedStatus || item.status === this.selectedStatus;
 
