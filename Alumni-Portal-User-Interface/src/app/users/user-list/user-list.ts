@@ -28,10 +28,7 @@ export class UserList {
   loading = false;
   errorMessage = '';
 
-  totalInstitutions = 0;
-  activeInstitutions = 0;
-  inactiveInstitutions = 0;
-  suspendedInstitutions = 0;
+  totalUsers = 0;
 
   ngOnInit(): void {
     this.loadUsers();
@@ -52,7 +49,8 @@ export class UserList {
       .subscribe({
         next: (response) => {
           this.users = response || [];
-
+          this.totalUsers = this.users?.length;
+          
           this.applyFilters();
 
           this.loading = false;
