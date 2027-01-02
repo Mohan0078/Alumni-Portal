@@ -1,0 +1,133 @@
+
+<div class="institution-page">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <span>Super Admin</span>
+    <span>/</span>
+    <span>Users</span>
+    <span>/</span>
+    <span class="active">Add User</span>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      @if (this.isViewMode) {
+        <h2>User Details</h2>
+      }
+      @else {
+        <h2>{{ isEditMode ? 'Edit User' : 'Add User' }}</h2>
+      }
+    </div>
+
+    <button type="button" class="btn-back" (click)="onCancel()">
+      ← Back to Users
+    </button>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+    <!-- User Information -->
+    <div class="form-card">
+
+      <div class="section-header">
+        <div class="section-icon">♙</div>
+        <div>
+          <h3>User Information</h3>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label>Full Name <span>*</span></label>
+
+          <input
+            type="text"
+            formControlName="name"
+            placeholder="Enter full name">
+
+          <small *ngIf="f['name'].touched && f['name'].invalid">
+            Name is required.
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="example@email.com">
+
+          <small *ngIf="f['email'].touched && f['email'].invalid">
+            Enter a valid email address.
+          </small>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label>Phone Number <span>*</span></label>
+
+          <input
+            type="tel"
+            formControlName="phone"
+            placeholder="Enter phone number">
+
+          <small *ngIf="f['phone'].touched && f['phone'].invalid">
+            Enter a valid phone number.
+          </small>
+        </div>
+
+        <!-- Role -->
+        <div class="form-group">
+          <label>System Role <span>*</span></label>
+
+          <select formControlName="role">
+            <option value="" disabled>Select user role</option>
+            <option value="Super Admin">Super Admin</option>
+            <option value="Admin">Admin</option>
+            <option value="Institution Admin">Institution Admin</option>
+            <option value="Staff">Staff</option>
+          </select>
+
+          <small *ngIf="f['role'].touched && f['role'].invalid">
+            Please select a user role.
+          </small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Form Footer -->
+    <div class="form-footer">
+
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="onCancel()">
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn-reset"
+        (click)="onReset()"
+        *ngIf="!isViewMode">
+        Reset
+      </button>
+
+      <button
+        type="submit"
+        class="btn-save"
+        *ngIf="!isViewMode">
+        {{ isEditMode ? '✓ Update User' : '+ Save User' }}
+      </button>
+
+    </div>
+
+  </form>
+</div>

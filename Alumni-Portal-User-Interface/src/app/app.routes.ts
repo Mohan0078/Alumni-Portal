@@ -6,6 +6,7 @@ import { authGuard } from './guards/auth-guard';
 import { InstitutionsList } from './institutions/institutions-list/institutions-list';
 import { AddInstitution } from './institutions/add-institution/add-institution';
 import { UserList } from './users/user-list/user-list';
+import { AddUser } from './users/add-user/add-user';
 
 export const routes: Routes = [
   // Auth routes (no layout)
@@ -23,6 +24,7 @@ export const routes: Routes = [
       { path: 'institutions', component: InstitutionsList, data: { title: 'Institutions' } },
       { path: 'add-institution', component: AddInstitution, data: { title: 'Add Institution' } },
       { path: 'users', component: UserList, data: { title: 'Users' } },
+      { path: 'add-user', component: AddUser, data: { title: 'Add User' } },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },
